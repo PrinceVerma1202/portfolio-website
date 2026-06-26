@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prince Verma — Frontend Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0e0e0e;
+      --bg2:       #161616;
+      --border:    #242424;
+      --accent:    #00d4ff;
+      --accent-dim:#00d4ff22;
+      --text:      #e8e8e8;
+      --muted:     #888;
+      --mono:      'JetBrains Mono', monospace;
+      --sans:      'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 7vw;
+      height: 60px;
+      background: #0e0e0ecc;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 7vw; }
+    section:first-of-type { padding-top: 140px; }
+
+    .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-name {
+      font-size: clamp(42px, 7vw, 88px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      margin-bottom: 20px;
+    }
+    .hero-name span { color: var(--accent); }
+    .hero-title {
+      font-family: var(--mono);
+      font-size: clamp(13px, 1.5vw, 15px);
+      color: var(--muted);
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+    }
+    .hero-bio {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+    .hero-cta {
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: var(--mono);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: #33ddff; }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* cursor blink */
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.85em;
+      background: var(--accent);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── SKILLS ── */
+    #skills { border-bottom: 1px solid var(--border); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 40px;
+    }
+    .skill-card {
+      background: var(--bg2);
+      padding: 28px 24px;
+      transition: background 0.2s;
+    }
+    .skill-card:hover { background: #1c1c1c; }
+    .skill-card-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    /* ── PROJECTS ── */
+    #projects { border-bottom: 1px solid var(--border); }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 40px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .projects-list { display: flex; flex-direction: column; gap: 1px; }
+    .project-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .project-item::after {
+      content: '↗';
+      font-size: 18px;
+      color: var(--muted);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .project-item:hover::after { color: var(--accent); transform: translate(2px, -2px); }
+    .project-item:hover .project-name { color: var(--accent); }
+    .project-name {
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      transition: color 0.2s;
+    }
+    .project-desc { color: var(--muted); font-size: 13.5px; max-width: 560px; }
+    .project-stack {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;
+    }
+    .stack-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+    .project-item:last-child { border-bottom: 1px solid var(--border); }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .about-text p { color: var(--muted); margin-bottom: 16px; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .stat {
+      background: var(--bg2);
+      padding: 28px 24px;
+    }
+    .stat-number {
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    .contact-heading {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .contact-sub { color: var(--muted); margin-bottom: 40px; max-width: 400px; margin-left: auto; margin-right: auto; }
+    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 24px 7vw;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 5vw; }
+      .nav-links { gap: 20px; }
+      section { padding: 80px 5vw; }
+      #about { grid-template-columns: 1fr; gap: 48px; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">PV.dev</span>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="label">Frontend Developer</p>
+    <h1 class="hero-name">Prince<br><span>Verma</span><span class="cursor"></span></h1>
+    <p class="hero-title">HTML · CSS · JavaScript · Responsive Design</p>
+    <p class="hero-bio">
+      I build clean, fast, and pixel-perfect web interfaces. 
+      Focused on semantic HTML, modern CSS, and making things 
+      that look great on every screen.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="label">What I work with</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <p class="skill-card-title">HTML</p>
+        <div class="skill-tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">Semantic Markup</span>
+          <span class="tag">Accessibility</span>
+          <span class="tag">Forms</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">CSS</p>
+        <div class="skill-tags">
+          <span class="tag">CSS3</span>
+          <span class="tag">Flexbox</span>
+          <span class="tag">Grid</span>
+          <span class="tag">Animations</span>
+          <span class="tag">CSS Variables</span>
+          <span class="tag">BEM</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">Responsive</p>
+        <div class="skill-tags">
+          <span class="tag">Mobile First</span>
+          <span class="tag">Media Queries</span>
+          <span class="tag">Bootstrap</span>
+          <span class="tag">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">Other</p>
+        <div class="skill-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Vanilla JS</span>
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <div>
+        <p class="label">Things I've built</p>
+        <h2 class="section-title">Projects</h2>
+      </div>
+    </div>
+    <div class="projects-list">
+
+      <a href="https://unique-narwhal-58ffdd.netlify.app/" target="_blank" class="project-item">
+        <div>
+          <p class="project-name">Amazon Webpage Clone</p>
+          <p class="project-desc">A pixel-perfect recreation of Amazon's homepage built with pure HTML & CSS — no frameworks. Demonstrates strong layout, spacing, and visual hierarchy skills.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">Flexbox</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://precious-liger-e95713.netlify.app/" target="_blank" class="project-item">
+        <div>
+          <p class="project-name">E-Commerce Website</p>
+          <p class="project-desc">A fully responsive multi-page e-commerce UI with product grid, cart layout, and checkout form. Styled with custom CSS and Bootstrap utilities.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">JavaScript</span>
+            <span class="stack-tag">Bootstrap</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://github.com/PrinceVerma1202" target="_blank" class="project-item">
+        <div>
+          <p class="project-name">Uber Clone</p>
+          <p class="project-desc">Full-stack ride-booking app with a hand-coded front-end interface — map view, booking form, and real-time status panels using CSS Grid and Flexbox layouts.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">React.js</span>
+            <span class="stack-tag">Node.js</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-text">
+      <p class="label">About me</p>
+      <h2 class="section-title" style="margin-bottom:24px;">Frontend developer<br>from Gwalior, India.</h2>
+      <p>I'm a Computer Science graduate from ITM Gwalior with a passion for building clean, well-structured web interfaces. I care deeply about writing maintainable HTML and CSS that works beautifully across all devices and browsers.</p>
+      <p>I spent a year as a full-stack intern at PN Infosys, where I got hands-on experience turning designs into real, responsive UIs. Outside of work I'm always learning — exploring new CSS features, accessibility practices, and design patterns.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat">
+        <p class="stat-number">1+</p>
+        <p class="stat-label">Year of experience</p>
+      </div>
+      <div class="stat">
+        <p class="stat-number">8+</p>
+        <p class="stat-label">Projects built</p>
+      </div>
+      <div class="stat">
+        <p class="stat-number">15</p>
+        <p class="stat-label">GitHub repos</p>
+      </div>
+      <div class="stat">
+        <p class="stat-number">100%</p>
+        <p class="stat-label">Passion for CSS</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="label">Let's work together</p>
+    <h2 class="contact-heading">Get in touch.</h2>
+    <p class="contact-sub">Open to frontend roles, freelance work, or just a good conversation about CSS.</p>
+    <div class="contact-links">
+      <a href="mailto:pv43209@gmail.com" class="btn btn-primary">pv43209@gmail.com</a>
+      <a href="https://github.com/PrinceVerma1202" target="_blank" class="btn btn-ghost">GitHub</a>
+      <a href="https://www.linkedin.com/in/prince-verma-35b257200/" target="_blank" class="btn btn-ghost">LinkedIn</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Prince Verma</p>
+    <p>Built with HTML & CSS — no frameworks.</p>
+  </footer>
+
+</body>
+</html>
